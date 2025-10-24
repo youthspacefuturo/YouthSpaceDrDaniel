@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dr. Daniel - Sua Consulta Digital</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      /* Variáveis de Cores: APENAS AZUL E BRANCO */
+      :root {
+        --azul: #007bff;
+        --azul-escuro: #004b99;
+        --branco: #ffffff;
+        --preto: #1a1a1a;
+        --transicao: all 0.3s ease;
+        --brilho: 0 0 10px rgba(0, 123, 255, 0.6);
+        --fundo-claro: #f0f8ff;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        background-color: var(--branco);
+        color: var(--preto);
+        scroll-behavior: smooth;
+      }
+
+      header {
+        background: linear-gradient(135deg, var(--azul), var(--azul-escuro));
+        color: var(--branco);
+        text-align: center;
+        padding: 90px 20px;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+      }
+      header h1 {
+        font-size: 3em;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+      header p {
+        font-size: 1.2em;
+        opacity: 0.9;
+      }
+
+      nav {
+        background: var(--azul-escuro);
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      }
+      nav a {
+        color: var(--branco);
+        text-decoration: none;
+        display: inline-block;
+        padding: 12px 20px;
+        font-weight: 600;
+        text-transform: uppercase;
+        transition: var(--transicao);
+      }
+      nav a:hover {
+        background: var(--azul);
+        box-shadow: var(--brilho);
+        transform: translateY(-2px);
+      }
+
+      section {
+        padding: 70px 10%;
+        text-align: center;
+      }
+      section:nth-child(even) {
+        background-color: var(--fundo-claro);
+      }
+      section h2 {
+        font-size: 2.3em;
+        color: var(--azul);
+        margin-bottom: 20px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      section p {
+        font-size: 1.1em;
+        max-width: 700px;
+        margin: 0 auto 40px;
+        opacity: 0.9;
+      }
+
+      .cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+      }
+      .card {
+        background: var(--branco);
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        padding: 25px;
+        width: 280px;
+        transition: var(--transicao);
+        border: 1px solid rgba(0, 75, 153, 0.2);
+        text-align: center;
+        cursor: default;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 30px rgba(0, 123, 255, 0.2);
+      }
+      .card i {
+        font-size: 2.5em;
+        color: var(--azul);
+        margin-bottom: 10px;
+      }
+      .card h3 {
+        font-size: 1.3em;
+        color: var(--azul-escuro);
+        margin-bottom: 8px;
+      }
+      .card p {
+        font-size: 0.95em;
+        opacity: 0.8;
+        margin-bottom: 20px;
+        flex-grow: 1;
+      }
+
+      .card .btn-start {
+        background-color: var(--azul);
+        color: var(--branco);
+        border: none;
+        padding: 10px 18px;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transicao);
+        text-transform: uppercase;
+        box-shadow: 0 0 8px rgba(0, 123, 255, 0.6);
+      }
+      .card .btn-start:hover {
+        background-color: var(--azul-escuro);
+        box-shadow: 0 0 12px rgba(0, 75, 153, 0.8);
+      }
+
+      #robo-button {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background-color: var(--azul);
+        color: white;
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8em;
+        box-shadow: 0 0 25px rgba(0, 123, 255, 0.9);
+        transition: var(--transicao);
+        text-decoration: none;
+        z-index: 999;
+      }
+      #robo-button:hover {
+        transform: scale(1.15) rotate(5deg);
+        background: var(--azul-escuro);
+        box-shadow: 0 0 35px rgba(0, 123, 255, 1);
+      }
+
+      #adiana {
+        background: linear-gradient(135deg, var(--azul), var(--azul-escuro));
+        color: white;
+        padding: 100px 10%;
+        text-align: center;
+      }
+      #adiana .highlight {
+        color: #ffda79;
+        font-weight: 600;
+      }
+      #adiana .icons {
+        margin-top: 40px;
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        flex-wrap: wrap;
+      }
+      #adiana .icons i {
+        font-size: 2.8em;
+        transition: var(--transicao);
+      }
+      #adiana .icons i:hover {
+        transform: scale(1.2);
+        color: #ffda79;
+        text-shadow: 0 0 15px rgba(255, 218, 121, 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Botão flutuante com ícone de robô -->
+    <a
+      href="https://wa.me/558587072166?text=Ol%C3%A1%2C%20estou%20precisando%20de%20suporte%20cl%C3%ADnico"
+      id="robo-button"
+      target="_blank"
+      aria-label="Contato com Dr. Daniel via WhatsApp"
+      title="Contato com Dr. Daniel"
+    >
+      <i class="fas fa-robot"></i>
+    </a>
+
+    <header>
+      <h1>Dr. Daniel</h1>
+      <p>
+        Análise de Texto, Imagem e Áudio. Sua saúde e bem-estar em um só fluxo
+        inteligente.
+      </p>
+    </header>
+
+    <nav>
+      <a href="#texto">Texto</a>
+      <a href="#imagem">Imagem</a>
+      <a href="#audio">Áudio</a>
+      <a href="#adiana">Dr. Daniel</a>
+    </nav>
+
+    <section id="texto">
+      <h2>1. Consulta por Texto (O Caminho da Mensagem Escrita)</h2>
+      <p>
+        Você envia uma mensagem de texto com seus sintomas e preocupações. Minha
+        inteligência recebe, lembra das nossas conversas passadas e, como um
+        assistente de cardiologia, te responde na hora com orientações claras.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <i class="fas fa-brain"></i>
+          <h3>Ouve e Entende</h3>
+          <p>
+            Lembro de todas as nossas conversas passadas para te ajudar melhor.
+          </p>
+          <button
+            class="btn-start"
+            onclick="window.location.href='https://wa.me/558587072166?text=Ol%C3%A1%2C%20estou%20precisando%20de%20suporte%20cl%C3%ADnico'"
+          >
+            Começar
+          </button>
+        </div>
+        <div class="card">
+          <i class="fas fa-keyboard"></i>
+          <h3>Responde na Hora</h3>
+          <p>
+            Gero uma orientação clara e rápida, como se estivesse na sua frente.
+          </p>
+          <button
+            class="btn-start"
+            onclick="window.location.href='https://wa.me/558587072166?text=Ol%C3%A1%2C%20estou%20precisando%20de%20suporte%20cl%C3%ADnico'"
+          >
+            Começar
+          </button>
+        </div>
+        <div class="card">
+          <i class="fas fa-sync-alt"></i>
+          <h3>Entrega Final</h3>
+          <p>
+            A mensagem que chega até você é sempre organizada e profissional.
+          </p>
+          <button
+            class="btn-start"
+            onclick="window.location.href='https://wa.me/558587072166?text=Ol%C3%A1%2C%20estou%20precisando%20de%20suporte%20cl%C3%ADnico'"
+          >
+            Começar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="imagem">
+      <h2>2. Consulta por Imagem (O Caminho do Exame ou Foto)</h2>
+      <p>
+        Você me envia uma imagem (como uma foto de um sintoma ou um exame). Eu
+        'vejo' o que está na foto, analiso o que é e, o mais importante, passo
+        por uma "revisão de segurança" interna antes de te dar qualquer
+        resposta.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <i class="fas fa-camera"></i>
+          <h3>Recebo a Foto</h3>
+          <p>Processamento cuidadoso para identificar sinais importantes.</p>
+          <button
+            class="btn-start"
+            onclick="window.location.href='https://wa.me/558587072166?text=Ol%C3%A1%2C%20estou%20precisando%20de%20suporte%20cl%C3%ADnico'"
+          >
+            Começar
+          </button>
+        </div>
+        <div class="card">
+          <i class="fas fa-search"></i>
+          <h3>Analiso Detalhes</h3>
+          <p>Detecto sinais e indícios que podem ajudar no diagnóstico.</p>
+          <button
+            class="btn-start"
+            onclick="window.location.href='https://wa.me/558587072166?text=Ol%C3%A1%2C%20estou%20precisando%20de%20suporte%20cl%C3%ADnico'"
+          >
+            Começar
+          </button>
+        </div>
+        <div class="card">
+          <i class="fas fa-check-circle"></i>
+          <h3>Reviso e Respondo</h3>
+          <p>Garantia de orientação segura e confiável para você.</p>
+          <button
+            class="btn-start"
+            onclick="window.location.href='https://wa.me/558587072166?text=Ol%C3%A1%2C%20estou%20precisando%20de%20suporte%20cl%C3%ADnico'"
+          >
+            Começar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="audio">
+      <h2>3. Consulta por Áudio (O Caminho da Voz e do Som)</h2>
+      <p>
+        Você me envia um áudio falando sobre seus sintomas. Eu transformo o áudio
+        em texto, lembro do nosso histórico e respondo com orientação clara.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <i class="fas fa-microphone"></i>
+          <h3>Converto Áudio</h3>
+          <p>Transcrição automática para melhor entendimento.</p>
+          <button
+            class="btn-start"
+            onclick="window.location.href='https://wa.me/558587072166?text=Ol%C3%A1%2C%20estou%20precisando%20de%20suporte%20cl%C3%ADnico'"
+          >
+            Começar
+          </button>
+        </div>
+        <div class="card">
+          <i class="fas fa-comments"></i>
+          <h3>Respondo</h3>
+          <p>Resposta clara, objetiva e rápida, com o cuidado necessário.</p>
+          <button
+            class="btn-start"
+            onclick="window.location.href='https://wa.me/558587072166?text=Ol%C3%A1%2C%20estou%20precisando%20de%20suporte%20cl%C3%ADnico'"
+          >
+            Começar
+          </button>
+        </div>
+        <div class="card">
+          <i class="fas fa-check"></i>
+          <h3>Finalizo</h3>
+          <p>Mensagem limpa e com tom acolhedor.</p>
+          <button
+            class="btn-start"
+            onclick="window.location.href='https://wa.me/558587072166?text=Ol%C3%A1%2C%20estou%20precisando%20de%20suporte%20cl%C3%ADnico'"
+          >
+            Começar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="adiana">
+      <h2 style="color: white;">Conheça o Dr. Daniel</h2>
+      <span class="highlight">Dr. Daniel</span> é a inteligência artificial
+      que traz presença à sua consulta digital! Sou uma IA que
+      <span class="highlight">fala, ouve e interpreta</span>
+      texto, áudio, imagens e até emoções. Sou treinado para dar orientações
+      claras, humanas e seguras sobre sua saúde.
+      <div class="icons">
+        <i class="fas fa-stethoscope" title="Cardiologia"></i>
+        <i class="fas fa-brain" title="Inteligência Artificial"></i>
+        <i class="fas fa-heartbeat" title="Bem-estar"></i>
+      </div>
+    </section>
+  </body>
+</html>
